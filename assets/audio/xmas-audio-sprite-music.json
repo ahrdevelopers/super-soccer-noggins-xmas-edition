@@ -1,0 +1,27 @@
+{
+  "resources": [
+    "../../assets/audio/xmas-audio-sprite-music.mp3"
+  ],
+  "spritemap": {
+    "jump": {
+      "start": 0,
+      "end": 0.2884126984126984,
+      "loop": true
+    },
+    "match_music": {
+      "start": 2,
+      "end": 15.766530612244898,
+      "loop": true
+    },
+    "noggins_menu": {
+      "start": 17,
+      "end": 43.540408163265305,
+      "loop": true
+    },
+    "tension_golden_goal": {
+      "start": 45,
+      "end": 48.50147392290249,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,85 @@
+<!-- 1758352537847 -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="./patch/cloner-v2-13.js"></script>
+    <title>Supper Soccer Noggins</title>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="viewport" content="initial-scale=1 maximum-scale=1 user-scalable=no minimal-ui" />
+
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,800' rel='stylesheet' type='text/css'>
+
+    <style>
+        body {
+            margin: 0px 0px 1px 0px;
+            background: #000000;
+        }
+
+        #content {
+            margin: 0 auto;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <script>
+        window["GD_OPTIONS"] = {
+            "gameId": "5e6c5964e600428aa500d5c5164edd48",
+            "onEvent": function (event) {
+                switch (event.name) {
+                    case "SDK_GAME_START":
+                        // advertisement done, resume game logic and unmute audio
+                        window.adHelper.resumeAndUnmuteGame();
+                        break;
+                    case "SDK_GAME_PAUSE":
+                        // pause game logic / mute audio
+                        window.adHelper.pauseAndMuteGame();
+                        break;
+                    case "SDK_GDPR_TRACKING":
+                        // this event is triggered when your user doesn't want to be tracked
+                        break;
+                    case "SDK_GDPR_TARGETING":
+                        // this event is triggered when your user doesn't want personalised targeting of ads and such
+                        break;
+                    case "SDK_REWARDED_WATCH_COMPLETE":
+                        // this event is triggered when your user completely watched rewarded ad
+                        break;
+                    case "AD_ERROR":
+                        window.adHelper.error();
+                        break;
+                }
+            },
+        };
+        (function (d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = './patch/gamedistribution/main.js?html5.api.gamedistribution.com/main.min.js';
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'gamedistribution-jssdk'));
+    </script>
+
+    <script>
+        window.addEventListener("keydown", function (e) {
+            // space and arrow keys
+            if ([32, 37, 38, 39, 40].indexOf(e.keyCode) > -1) {
+                e.preventDefault();
+            }
+        }, false);
+    </script>
+
+    <script src="js/phaser.min.js"></script>
+    <script src="js/box2d-plugin-full.min.js"></script>
+    <script src="js/supper-soccer-noggins.min.js?v=2.1"></script>
+</head>
+
+<body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <div id="content"></div>
+</body>
+
+</html>
